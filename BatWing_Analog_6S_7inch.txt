@@ -37,10 +37,9 @@
 #   for both long range cruising and freestyle. Full credit to
 #   SupaflyFPV.
 #
-#   This is an analog build with a GPS. The GPS is on UART3, the
-#   VTX control (SmartAudio) is on UART5, and ESC telemetry is on
-#   UART7. The MicoAir743 V2 has an onboard compass, so no
-#   external magnetometer is needed.
+#   This is an analog build with a GPS. The GPS is on UART3, and
+#   the VTX control (SmartAudio) is on UART5. The MicoAir743 V2
+#   has an onboard compass, so no external magnetometer is needed.
 #
 #   mag_declination has been removed since it is specific to your
 #   location. Set your own in the Betaflight Configurator GPS tab.
@@ -85,7 +84,6 @@ feature GPS
 feature TELEMETRY
 feature LED_STRIP
 feature OSD
-feature ESC_SENSOR
 
 # serial
 serial UART1 64 115200 57600 0 115200
@@ -109,6 +107,7 @@ adjrange 3 0 3 900 1300 33 3 0 0
 adjrange 4 0 3 1300 1700 33 3 0 0
 adjrange 5 0 3 900 1300 29 3 0 0
 adjrange 6 0 3 1300 1700 29 3 0 0
+adjrange 7 0 3 1700 2100 29 3 0 0
 
 # vtxtable
 vtxtable bands 5
@@ -118,14 +117,19 @@ vtxtable band 2 BOSCAM_B B FACTORY 5733 5752 5771 5790 5809 5828 5847 5866
 vtxtable band 3 BOSCAM_E E FACTORY 5705 5685 5665 5645 5885 5905 5925 5945
 vtxtable band 4 FATSHARK F FACTORY 5740 5760 5780 5800 5820 5840 5860 5880
 vtxtable band 5 RACEBAND R FACTORY 5658 5695 5732 5769 5806 5843 5880 5917
-vtxtable powerlevels 3
-vtxtable powervalues 10 500 999
-vtxtable powerlabels 10 500 999
+vtxtable powerlevels 8
+vtxtable powervalues 10 14 20 23 26 27 30 65
+vtxtable powerlabels 10 25 100 200 400 500 999 3K
 
 # vtx
-vtx 0 4 0 0 1 900 1300
-vtx 1 4 0 0 2 1300 1700
-vtx 2 4 0 0 3 1700 2100
+vtx 0 6 0 0 1 900 1125
+vtx 1 6 0 0 2 1125 1250
+vtx 2 6 0 0 3 1250 1375
+vtx 3 6 0 0 4 1375 1500
+vtx 4 6 0 0 5 1500 1625
+vtx 5 6 0 0 6 1625 1750
+vtx 6 6 0 0 7 1750 1875
+vtx 7 6 0 0 8 1875 2100
 
 # rxfail
 rxfail 8 s 1000
@@ -166,23 +170,24 @@ set yaw_deadband = 5
 set simplified_gyro_filter_multiplier = 60
 set osd_units = IMPERIAL
 set osd_logo_on_arming_duration = 50
-set osd_link_quality_pos = 14808
-set osd_tim_2_pos = 14840
-set osd_throttle_pos = 14752
-set osd_vtx_channel_pos = 31163
-set osd_current_pos = 14827
-set osd_mah_drawn_pos = 14834
-set osd_gps_speed_pos = 14400
-set osd_gps_lon_pos = 6161
-set osd_gps_lat_pos = 6144
-set osd_gps_sats_pos = 14368
-set osd_home_dir_pos = 14350
-set osd_home_dist_pos = 14425
-set osd_altitude_pos = 14391
+set osd_link_quality_pos = 14840
+set osd_tim_2_pos = 6616
+set osd_throttle_pos = 6560
+set osd_vtx_channel_pos = 22971
+set osd_current_pos = 4587
+set osd_mah_drawn_pos = 4594
+set osd_gps_speed_pos = 4160
+set osd_gps_lon_pos = 4113
+set osd_gps_lat_pos = 4096
+set osd_gps_sats_pos = 4128
+set osd_home_dir_pos = 4110
+set osd_home_dist_pos = 4185
+set osd_altitude_pos = 4151
 set osd_warnings_pos = 14729
 set osd_avg_cell_voltage_pos = 14816
-set osd_rate_profile_name_pos = 14784
-set osd_battery_profile_name_pos = 14823
+set osd_rate_profile_name_pos = 6592
+set osd_battery_profile_name_pos = 4583
+set osd_stat_bitmask = 2228844
 set vtx_band = 5
 set vtx_channel = 1
 set vtx_power = 1
@@ -291,6 +296,7 @@ battery_profile 0
 # battery_profile 0
 set battery_profile_name = 2200
 set bat_capacity = 2200
+set vbat_max_cell_voltage = 440
 set vbat_warning_cell_voltage = 345
 
 battery_profile 1
